@@ -1,4 +1,4 @@
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, Variants } from 'framer-motion';
 import { useRef } from 'react';
 import { Award, Clock, Wallet, CheckCircle, Sparkles, Heart } from 'lucide-react';
 
@@ -29,7 +29,7 @@ const WhyChooseUs = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-50px' });
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -37,9 +37,9 @@ const WhyChooseUs = () => {
     }
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeInOut" } }
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeInOut" as const } }
   };
 
   return (
